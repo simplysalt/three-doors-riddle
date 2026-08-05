@@ -1,2 +1,4 @@
-# three-doors-riddle
+# Monty Hall problem -- Simulation
+
+`npm run simulate`
 

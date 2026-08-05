@@ -1,9 +1,21 @@
 import { parentPort, workerData } from "node:worker_threads";
 
 const { number_of_doors, sharedBuffer } = workerData;
-const door_stats = new Int32Array(sharedBuffer);
+const stats = new Int32Array(sharedBuffer);
+
+// Index 0: stay_wins
+// Index 1: switch_wins
+
+const amt_to_tally = 1;
 
 while (true) {
-  const chosen_door_index = Math.floor(Math.random() * number_of_doors);
-  Atomics.add(door_stats, chosen_door_index, 1);
+    const winning_door = Math.floor(Math.random() * number_of_doors);
+    const initial_choice = Math.floor(Math.random() * number_of_doors);
+
+    if (initial_choice === winning_door) {
+        Atomics.add(stats, 0, amt_to_tally); // Add to "staying wins"
+    } else {
+        Atomics.add(stats, 1, amt_to_tally); // Add to "switching wins"
+    }
+    // process.exit(0);
 }
