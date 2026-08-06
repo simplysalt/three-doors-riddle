@@ -4,14 +4,14 @@ import { fileURLToPath } from "node:url";
 import path, { dirname } from "node:path";
 
 /* SIMULATION SETTINGS */ 
-const number_of_doors = 1000000000 // how many doors to choose from? the original problem uses three.
+const number_of_doors = 3 // how many doors to choose from? the original problem uses three.
 
 /* CONSOLE OUTPUT SETTINGS (These do not affect the simulation.) */ 
 let updateRateLimit = 10 // FPS cap but for console updates. Large numbers may cause you difficulty with reading the console.
 let decimalTruncation = 8 // how many decimal places to use in the win percentage stats.
 
 // code
-const simulation_file_name_js = "worker.js" // This should match the file name (and relative directory) for the simulation code.
+const simulation_file_name_js = "worker.js" // This should match the file name (and relative directory from terminal) for the simulation code.
 const sharedBuffer = new SharedArrayBuffer(2 * BigInt64Array.BYTES_PER_ELEMENT); // [stay_wins, switch_wins]
 const stats = new Uint32Array(sharedBuffer);
 

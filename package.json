@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "simulate": "node index.js"
+    "simulate": "node src/index.js"
   },
   "keywords": [],
   "author": "",
