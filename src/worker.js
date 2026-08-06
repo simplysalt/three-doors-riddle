@@ -14,7 +14,7 @@ while (true) {
 
     if (initial_choice === winning_door) {
         Atomics.add(stats, 0, amt_to_tally); // Add to "staying wins"
-    } else {
+    } else { // first choice was NOT the winning door
         Atomics.add(stats, 1, amt_to_tally); // Add to "switching wins"
     }
     // process.exit(0);
