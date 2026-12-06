@@ -33,9 +33,9 @@ function update_stats() {
     const stay_win_rate = total_simulations ? ((stay_wins / total_simulations) * 100) : "0.00";
     const switch_win_rate = total_simulations ? ((switch_wins / total_simulations) * 100) : "0.00";
     
-    console.clear(),
+    console.clear();
     
-    console.log(`${total_simulations.toLocaleString()} runs. (${number_of_doors.toLocaleString()} doors)`),
+    console.log(`${total_simulations.toLocaleString()} runs. (${number_of_doors.toLocaleString()} doors)`);
     console.table({
         win_by_staying: [stay_wins.toLocaleString(), `${stay_win_rate}%`],
         win_by_switching: [switch_wins.toLocaleString(), `${switch_win_rate}%`]
